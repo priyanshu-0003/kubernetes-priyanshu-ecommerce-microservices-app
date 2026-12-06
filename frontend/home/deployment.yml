@@ -1,35 +1,35 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: home-deployment
+  name: main-deployment
   labels:
-    app: home
+    app: main
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: home
+      app: main
   template:
     metadata:
       labels:
-        app: home
+        app: main
     spec:
       containers:
-      - name: home
-        image: 542129211681.dkr.ecr.us-east-1.amazonaws.com/shopping-site-home:cb7a00efda690cca417c152ec4bc4ea6e7425814
+      - name: main
+        image: 542129211681.dkr.ecr.us-east-1.amazonaws.com/shopping-site-main:cb7a00efda690cca417c152ec4bc4ea6e7425814
         ports:
         - containerPort: 80
 ---
 apiVersion: v1
 kind: Service
 metadata:
-  name: home-service
+  name: main-service
   labels:
-    app: home
+    app: main
 spec:
   type: LoadBalancer
   selector:
-    app: home
+    app: main
   ports:
     - protocol: TCP
       port: 80
